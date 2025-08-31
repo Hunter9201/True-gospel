@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>True Gospel – Grow in Christ</title>
+  <meta name="description" content="A simple, beautiful church website to preach the Gospel, stream sermons, share devotionals, receive prayer requests, and collect tithes & offerings (UGX)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#0ea5e9',
+            ink: '#0f172a',
+            muted: '#64748b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{ --brand:#0ea5e9; --ink:#0f172a; --muted:#64748b }
+    *{ box-sizing: border-box }
+    body{ font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol' }
+    .glass{ backdrop-filter: blur(10px); background-color: rgba(255,255,255,.08) }
+    .shadow-soft{ box-shadow: 0 10px 30px rgba(2,6,23,.15) }
+    .section{ padding: 4rem 0 }
+    .badge{ font-size:.75rem; padding:.25rem .6rem; border-radius:9999px; background:#e0f2fe; color:#0369a1; font-weight:600 }
+  </style>
+  <!-- Flutterwave Checkout (for UGX, MoMo, Card) -->
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-ink">
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 12h14"/></svg>
+        </span>
+        <span class="font-extrabold tracking-tight">True Gospel</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#sermons" class="hover:text-brand">Sermons</a>
+        <a href="#devotions" class="hover:text-brand">Devotions</a>
+        <a href="#discipleship" class="hover:text-brand">Discipleship</a>
+        <a href="#prayer" class="hover:text-brand">Prayer</a>
+        <a href="#give" class="hover:text-brand">Give</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="openGive" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-brand text-white font-semibold shadow-soft hover:opacity-90">Give</button>
+        <button id="openMenu" class="md:hidden inline-flex p-2 rounded-xl border border-slate-200"><i data-lucide="menu"></i></button>
+      </div>
+    </nav>
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white/95">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid gap-2">
+        <a href="#sermons" class="py-2">Sermons</a>
+        <a href="#devotions" class="py-2">Devotions</a>
+        <a href="#discipleship" class="py-2">Discipleship</a>
+        <a href="#prayer" class="py-2">Prayer</a>
+        <a href="#give" class="py-2">Give</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative min-h-[72vh] grid place-items-center overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?q=80&w=2000&auto=format&fit=crop" alt="Cross at sunrise" class="absolute inset-0 w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center text-white">
+      <span class="badge inline-block mb-4 bg-white/20 text-white">John 14:6</span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">Preaching the True Gospel of Jesus Christ</h1>
+      <p class="mt-4 text-lg text-slate-100">"I am the way, the truth, and the life. No one comes to the Father except through Me."</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#sermons" class="px-5 py-3 rounded-xl bg-white text-ink font-semibold shadow-soft">Watch Sermons</a>
+        <button id="heroGive" class="px-5 py-3 rounded-xl bg-brand text-white font-semibold shadow-soft">Give Tithe / Offering</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white shadow-soft border border-slate-200">
+          <div class="h-11 w-11 rounded-xl bg-brand/10 text-brand grid place-items-center mb-3"><i data-lucide="book-open" class="h-5 w-5"></i></div>
+          <h3 class="font-bold text-lg">Daily Devotions</h3>
+          <p class="text-muted">Read, pray, and grow with short Spirit-filled devotionals and memory verses.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-soft border border-slate-200">
+          <div class="h-11 w-11 rounded-xl bg-brand/10 text-brand grid place-items-center mb-3"><i data-lucide="mic" class="h-5 w-5"></i></div>
+          <h3 class="font-bold text-lg">Sermons & Podcasts</h3>
+          <p class="text-muted">Stream video/audio sermons and share with friends and home cells.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-soft border border-slate-200">
+          <div class="h-11 w-11 rounded-xl bg-brand/10 text-brand grid place-items-center mb-3"><i data-lucide="heart-handshake" class="h-5 w-5"></i></div>
+          <h3 class="font-bold text-lg">Give Generously</h3>
+          <p class="text-muted">Offerings, tithes, and missions giving via Mobile Money, card, or bank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERMONS -->
+  <section id="sermons" class="section bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="badge">Sermons</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Latest Messages</h2>
+        </div>
+        <button id="addSermonBtn" class="hidden admin inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50"><i data-lucide="plus"></i><span>Add</span></button>
+      </div>
+      <div id="sermonGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- DEVOTIONS -->
+  <section id="devotions" class="section bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="badge">Devotions</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Daily Word & Prayer</h2>
+        </div>
+        <button id="addDevoBtn" class="hidden admin inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100"><i data-lucide="plus"></i><span>Add</span></button>
+      </div>
+      <div id="devoList" class="grid md:grid-cols-2 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- DISCIPLESHIP PATHWAYS -->
+  <section id="discipleship" class="section bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="badge">Discipleship</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Next Steps to Grow</h2>
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50">
+          <h3 class="font-bold">Foundations 101</h3>
+          <p class="text-muted mt-2">Basics of the Gospel, repentance, faith, baptism, and Spirit-led living.</p>
+          <a href="#" class="inline-block mt-4 text-brand font-semibold">Join class →</a>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50">
+          <h3 class="font-bold">Baptism</h3>
+          <p class="text-muted mt-2">Public declaration of faith. Sign up for our next baptism service.</p>
+          <a href="#" class="inline-block mt-4 text-brand font-semibold">Sign up →</a>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50">
+          <h3 class="font-bold">Home Cells & Serving</h3>
+          <p class="text-muted mt-2">Find a small group and discover your gifts to serve the body.</p>
+          <a href="#" class="inline-block mt-4 text-brand font-semibold">Find a group →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRAYER -->
+  <section id="prayer" class="section bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="badge">Prayer</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Share a Prayer Request</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <form id="prayerForm" class="p-6 rounded-2xl bg-white border border-slate-200">
+          <div class="grid gap-4">
+            <div>
+              <label class="block text-sm font-medium">Name</label>
+              <input required name="name" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="Your name"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Email</label>
+              <input required type="email" name="email" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="name@example.com"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Request</label>
+              <textarea required name="message" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="How can we pray with you?"></textarea>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="anon" type="checkbox" class="rounded"/>
+              <label for="anon" class="text-sm">Share anonymously on the prayer wall</label>
+            </div>
+            <button class="px-4 py-2 rounded-xl bg-brand text-white font-semibold">Send Request</button>
+            <p id="prayerAck" class="hidden text-sm text-green-600">Thank you. We will pray with you.</p>
+          </div>
+        </form>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200">
+          <h3 class="font-bold">Prayer Wall</h3>
+          <div id="prayerWall" class="mt-4 grid gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING -->
+  <section id="give" class="section bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="badge">Giving</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Tithes & Offerings</h2>
+      <p class="text-muted mt-2 max-w-3xl">Thank you for partnering in the Gospel. You can give securely by Mobile Money (MTN/Airtel), card, or bank through Flutterwave. Select category and amount below.</p>
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <label class="block text-sm font-medium">Category</label>
+          <select id="giveCategory" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+            <option>Tithe</option>
+            <option>Offering</option>
+            <option>Missions</option>
+            <option>Benevolence</option>
+          </select>
+          <label class="block text-sm font-medium mt-4">Amount (UGX)</label>
+          <input id="giveAmount" type="number" value="10000" min="1000" step="500" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2"/>
+          <label class="block text-sm font-medium mt-4">Your Email (for receipt)</label>
+          <input id="giveEmail" type="email" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="you@example.com"/>
+          <button id="startCheckout" class="mt-4 w-full px-4 py-2 rounded-xl bg-brand text-white font-semibold">Give Now</button>
+          <p class="text-xs text-muted mt-3">By giving you confirm this is a voluntary gift. For bank & MoMo direct details, see footer.</p>
+        </div>
+        <div class="md:col-span-2 p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold">Why We Give</h3>
+          <p class="text-muted mt-2">We give as worship (Malachi 3:10; 2 Corinthians 9:7), supporting the work of ministry and caring for those in need. Your generosity equips the church to preach the Gospel and serve the community.</p>
+          <ul class="mt-4 list-disc list-inside text-muted">
+            <li>Secure payments via Flutterwave (UGX).</li>
+            <li>Choose category and receive email receipt.</li>
+            <li>Recurring giving can be set up in your wallet app.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid md:grid-cols-4 gap-8">
+      <div>
+        <h4 class="font-extrabold">True Gospel</h4>
+        <p class="text-muted mt-2">Preach Christ. Make disciples. Love the world He loves.</p>
+        <div class="mt-3 text-sm text-muted">© <span id="y"></span> True Gospel. All rights reserved.</div>
+      </div>
+      <div>
+        <h5 class="font-bold">Quick Links</h5>
+        <ul class="mt-2 space-y-2 text-muted">
+          <li><a href="#sermons" class="hover:text-brand">Sermons</a></li>
+          <li><a href="#devotions" class="hover:text-brand">Devotions</a></li>
+          <li><a href="#discipleship" class="hover:text-brand">Discipleship</a></li>
+          <li><a href="#give" class="hover:text-brand">Give</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-bold">Contact</h5>
+        <ul class="mt-2 space-y-2 text-muted text-sm">
+          <li>Email: <a href="mailto:info@yourchurch.org" class="hover:text-brand">info@yourchurch.org</a></li>
+          <li>Phone/WhatsApp: <a href="tel:+256700000000" class="hover:text-brand">+256 700 000 000</a></li>
+          <li>Service: Sun 9:30am (Kampala)</li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-bold">Direct Giving</h5>
+        <ul class="mt-2 space-y-2 text-muted text-sm">
+          <li>MTN MoMo: <span class="font-medium">+256 77X XXX XXX</span></li>
+          <li>Airtel Money: <span class="font-medium">+256 75X XXX XXX</span></li>
+          <li>Bank: <span class="font-medium">Your Bank – 123456789 – TRUE GOSPEL MIN.</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADMIN PANEL (localStorage based) -->
+  <button id="adminToggle" title="Admin" class="fixed bottom-4 right-4 h-12 w-12 rounded-full bg-brand text-white grid place-items-center shadow-soft hover:scale-105 transition"><i data-lucide="lock"></i></button>
+  <div id="adminPanel" class="hidden fixed bottom-20 right-4 w-[min(92vw,560px)] rounded-2xl bg-white border border-slate-200 shadow-soft">
+    <div class="p-4 border-b flex items-center justify-between">
+      <h4 class="font-bold">Quick Admin</h4>
+      <button id="closeAdmin" class="p-2 rounded-xl hover:bg-slate-50"><i data-lucide="x"></i></button>
+    </div>
+    <div class="p-4 grid gap-4">
+      <div id="adminAuth" class="grid gap-3">
+        <p class="text-sm text-muted">Enter PIN to manage content (local only).</p>
+        <input id="adminPin" type="password" placeholder="PIN (default 7777)" class="w-full rounded-xl border border-slate-300 px-3 py-2"/>
+        <button id="adminLogin" class="px-4 py-2 rounded-xl bg-brand text-white font-semibold">Unlock</button>
+      </div>
+      <div id="adminBody" class="hidden grid gap-6">
+        <div>
+          <h5 class="font-bold">Add Sermon</h5>
+          <div class="grid md:grid-cols-2 gap-3">
+            <input id="sTitle" class="rounded-xl border border-slate-300 px-3 py-2" placeholder="Title"/>
+            <input id="sSpeaker" class="rounded-xl border border-slate-300 px-3 py-2" placeholder="Speaker"/>
+            <input id="sDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2"/>
+            <input id="sYouTube" class="rounded-xl border border-slate-300 px-3 py-2" placeholder="YouTube URL (optional)"/>
+            <input id="sAudio" class="rounded-xl border border-slate-300 px-3 py-2" placeholder="MP3 URL (optional)"/>
+          </div>
+          <button id="saveSermon" class="mt-3 px-4 py-2 rounded-xl bg-slate-900 text-white">Save Sermon</button>
+        </div>
+        <div>
+          <h5 class="font-bold">Add Devotion</h5>
+          <div class="grid md:grid-cols-2 gap-3">
+            <input id="dTitle" class="rounded-xl border border-slate-300 px-3 py-2" placeholder="Title"/>
+            <input id="dVerse" class="rounded-xl border border-slate-300 px-3 py-2" placeholder="Scripture (e.g., John 3:16)"/>
+            <textarea id="dBody" rows="4" class="md:col-span-2 rounded-xl border border-slate-300 px-3 py-2" placeholder="Devotional text..."></textarea>
+          </div>
+          <button id="saveDevo" class="mt-3 px-4 py-2 rounded-xl bg-slate-900 text-white">Save Devotion</button>
+        </div>
+        <div>
+          <h5 class="font-bold">Export / Import Content</h5>
+          <div class="grid gap-2 text-sm text-muted">
+            <button id="exportData" class="px-3 py-2 rounded-xl border">Export JSON</button>
+            <input id="importFile" type="file" accept="application/json" class="rounded-xl border px-3 py-2"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIVE MODAL -->
+  <div id="giveModal" class="hidden fixed inset-0 z-[60] grid place-items-center bg-black/50 p-4">
+    <div class="w-[min(92vw,560px)] rounded-2xl bg-white shadow-soft border border-slate-200">
+      <div class="p-4 border-b flex items-center justify-between">
+        <h4 class="font-bold">Give Tithe / Offering</h4>
+        <button id="closeGive" class="p-2 rounded-xl hover:bg-slate-50"><i data-lucide="x"></i></button>
+      </div>
+      <div class="p-4 grid gap-4">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium">Category</label>
+            <select id="mCategory" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              <option>Tithe</option>
+              <option>Offering</option>
+              <option>Missions</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Amount (UGX)</label>
+            <input id="mAmount" type="number" value="20000" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Email (for receipt)</label>
+          <input id="mEmail" type="email" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="you@example.com"/>
+        </div>
+        <button id="modalCheckout" class="px-4 py-2 rounded-xl bg-brand text-white font-semibold">Proceed to Pay</button>
+        <p class="text-xs text-muted">Secure checkout via Flutterwave. If the gateway is busy, use MoMo numbers in the footer.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Icons
+    window.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+
+    // Utility: localStorage helpers
+    const store = {
+      get(k, fallback){ try{ return JSON.parse(localStorage.getItem(k)) ?? fallback }catch(e){ return fallback } },
+      set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
+    }
+
+    // Seed content (runs once)
+    const seeded = store.get('seeded', false)
+    if(!seeded){
+      store.set('sermons', [
+        {title:'Jesus: The Way, The Truth, The Life', speaker:'Ps. John', date:'2025-08-10', youtube:'https://www.youtube.com/embed/ysz5S6PUM-U', audio:''},
+        {title:'Grace That Trains Us', speaker:'Ps. Mary', date:'2025-08-17', youtube:'', audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
+        {title:'Faith That Works by Love', speaker:'Ps. David', date:'2025-08-24', youtube:'https://www.youtube.com/embed/aqz-KE-bpKQ', audio:''}
+      ])
+      store.set('devotions', [
+        {title:'New Mercies', verse:'Lamentations 3:22–23', body:'His mercies are new every morning. Receive grace for today and rest in His faithfulness.'},
+        {title:'The Good Shepherd', verse:'John 10:11', body:'Jesus lays down His life for the sheep. Trust Him to lead, feed, and protect you.'},
+        {title:'Strong in Grace', verse:'2 Timothy 2:1', body:'Be strengthened by grace in Christ. He empowers you to live and love like Him.'}
+      ])
+      store.set('prayers', [
+        {name:'Anonymous', text:'Praying for breakthrough at work.', time:Date.now() - 86400000},
+        {name:'Sarah', text:'Healing for my mother.', time:Date.now() - 3600000}
+      ])
+      store.set('seeded', true)
+    }
+
+    // Render sermons
+    function renderSermons(){
+      const wrap = document.getElementById('sermonGrid')
+      wrap.innerHTML = ''
+      const items = (store.get('sermons', [])).sort((a,b)=> (b.date||'').localeCompare(a.date||''))
+      items.forEach(s => {
+        const card = document.createElement('article')
+        card.className = 'rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden flex flex-col'
+        let media = ''
+        if(s.youtube){ media = `<div class="aspect-video bg-black"><iframe class="w-full h-full" src="${s.youtube}" title="YouTube video" allowfullscreen></iframe></div>` }
+        else if(s.audio){ media = `<div class="p-4"><audio controls class="w-full"><source src="${s.audio}"></audio></div>` }
+        else { media = `<div class="h-40 bg-slate-100 grid place-items-center text-muted">No media</div>` }
+        card.innerHTML = `
+          ${media}
+          <div class="p-4 grid gap-1">
+            <h3 class="font-bold">${s.title||''}</h3>
+            <p class="text-sm text-muted">${s.speaker||''} · ${s.date||''}</p>
+          </div>`
+        wrap.appendChild(card)
+      })
+    }
+
+    // Render devotions
+    function renderDevos(){
+      const list = document.getElementById('devoList')
+      list.innerHTML = ''
+      const items = store.get('devotions', [])
+      items.forEach(d => {
+        const card = document.createElement('article')
+        card.className = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-soft'
+        card.innerHTML = `
+          <div class="text-brand text-sm font-semibold">${d.verse||''}</div>
+          <h3 class="font-bold mt-1">${d.title||''}</h3>
+          <p class="text-muted mt-2">${d.body||''}</p>`
+        list.appendChild(card)
+      })
+    }
+
+    // Render prayer wall
+    function fmtTime(t){ const d = new Date(t); return d.toLocaleString() }
+    function renderPrayers(){
+      const wall = document.getElementById('prayerWall')
+      wall.innerHTML = ''
+      const items = store.get('prayers', [])
+      items.slice().reverse().forEach(p => {
+        const div = document.createElement('div')
+        div.className = 'rounded-xl border border-slate-200 p-3'
+        div.innerHTML = `<div class="text-sm font-semibold">${p.name}</div><div class="text-sm text-muted">${fmtTime(p.time)}</div><p class="mt-1">${p.text}</p>`
+        wall.appendChild(div)
+      })
+    }
+
+    renderSermons(); renderDevos(); renderPrayers();
+
+    // Prayer form (store locally, optionally send email via mailto)
+    document.getElementById('prayerForm').addEventListener('submit', (e)=>{
+      e.preventDefault()
+      const fd = new FormData(e.target)
+      const entry = {
+        name: document.getElementById('anon').checked ? 'Anonymous' : (fd.get('name')||'Anonymous'),
+        text: fd.get('message')||'',
+        time: Date.now()
+      }
+      const all = store.get('prayers', [])
+      all.push(entry); store.set('prayers', all)
+      renderPrayers()
+      e.target.reset()
+      document.getElementById('prayerAck').classList.remove('hidden')
+      setTimeout(()=>document.getElementById('prayerAck').classList.add('hidden'), 4000)
+      // Optional: open email client automatically (replace with EmailJS/Formspree in production)
+      // window.location.href = `mailto:info@yourchurch.org?subject=Prayer Request from ${encodeURIComponent(entry.name)}&body=${encodeURIComponent(entry.text)}`
+    })
+
+    // Admin simple auth
+    const adminPIN = '7777'
+    const adminToggle = document.getElementById('adminToggle')
+    const adminPanel = document.getElementById('adminPanel')
+    const closeAdmin = document.getElementById('closeAdmin')
+    const adminAuth = document.getElementById('adminAuth')
+    const adminBody = document.getElementById('adminBody')
+
+    adminToggle.addEventListener('click', ()=> adminPanel.classList.toggle('hidden'))
+    closeAdmin.addEventListener('click', ()=> adminPanel.classList.add('hidden'))
+    document.getElementById('adminLogin').addEventListener('click', ()=>{
+      const pin = document.getElementById('adminPin').value.trim()
+      if(pin === adminPIN){ adminAuth.classList.add('hidden'); adminBody.classList.remove('hidden') }
+      else alert('Wrong PIN')
+    })
+
+    // Add sermon
+    document.getElementById('saveSermon').addEventListener('click', ()=>{
+      const s = {
+        title: document.getElementById('sTitle').value,
+        speaker: document.getElementById('sSpeaker').value,
+        date: document.getElementById('sDate').value,
+        youtube: toEmbed(document.getElementById('sYouTube').value),
+        audio: document.getElementById('sAudio').value
+      }
+      const list = store.get('sermons', [])
+      list.push(s); store.set('sermons', list)
+      renderSermons(); alert('Sermon saved.')
+    })
+
+    // Add devotion
+    document.getElementById('saveDevo').addEventListener('click', ()=>{
+      const d = {
+        title: document.getElementById('dTitle').value,
+        verse: document.getElementById('dVerse').value,
+        body: document.getElementById('dBody').value
+      }
+      const list = store.get('devotions', [])
+      list.push(d); store.set('devotions', list)
+      renderDevos(); alert('Devotion saved.')
+    })
+
+    // Export / Import JSON
+    document.getElementById('exportData').addEventListener('click', ()=>{
+      const data = {
+        sermons: store.get('sermons', []),
+        devotions: store.get('devotions', []),
+        prayers: store.get('prayers', [])
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a'); a.href=url; a.download='church-content.json'; a.click()
+      URL.revokeObjectURL(url)
+    })
+    document.getElementById('importFile').addEventListener('change', (e)=>{
+      const file = e.target.files[0]; if(!file) return
+      const r = new FileReader(); r.onload = () => {
+        try{ const data = JSON.parse(r.result); if(data.sermons) store.set('sermons', data.sermons); if(data.devotions) store.set('devotions', data.devotions); if(data.prayers) store.set('prayers', data.prayers); renderSermons(); renderDevos(); renderPrayers(); alert('Imported.') }catch(err){ alert('Invalid JSON') }
+      }; r.readAsText(file)
+    })
+
+    // YouTube link → embed
+    function toEmbed(url){
+      if(!url) return ''
+      try{
+        const u = new URL(url)
+        if(u.hostname.includes('youtube.com')){ const id = u.searchParams.get('v'); if(id) return `https://www.youtube.com/embed/${id}` }
+        if(u.hostname.includes('youtu.be')){ const id = u.pathname.slice(1); if(id) return `https://www.youtube.com/embed/${id}` }
+        return url
+      }catch(e){ return url }
+    }
+
+    // Mobile menu
+    document.getElementById('openMenu').addEventListener('click', ()=>{
+      document.getElementById('mobileMenu').classList.toggle('hidden')
+    })
+
+    // Give buttons
+    const openGive = () => document.getElementById('giveModal').classList.remove('hidden')
+    document.getElementById('openGive').addEventListener('click', openGive)
+    document.getElementById('heroGive').addEventListener('click', openGive)
+    document.getElementById('closeGive').addEventListener('click', ()=> document.getElementById('giveModal').classList.add('hidden'))
+
+    // Start checkout from section
+    document.getElementById('startCheckout').addEventListener('click', ()=>{
+      const cat = document.getElementById('giveCategory').value
+      const amt = parseInt(document.getElementById('giveAmount').value||'0', 10)
+      const email = document.getElementById('giveEmail').value
+      beginFlutterwave(cat, amt, email)
+    })
+    // Start checkout from modal
+    document.getElementById('modalCheckout').addEventListener('click', ()=>{
+      const cat = document.getElementById('mCategory').value
+      const amt = parseInt(document.getElementById('mAmount').value||'0', 10)
+      const email = document.getElementById('mEmail').value
+      beginFlutterwave(cat, amt, email)
+    })
+
+    function beginFlutterwave(category, amount, email){
+      if(!amount || amount < 1000){ alert('Enter a valid amount (>= UGX 1,000).'); return }
+      if(!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)){ alert('Enter a valid email for the receipt.'); return }
+      if(typeof FlutterwaveCheckout !== 'function'){ alert('Payment gateway not loaded. Please try again or use MoMo details in the footer.'); return }
+      const tx = 'TG-'+Date.now()
+      FlutterwaveCheckout({
+        public_key: 'FLWPUBK_TEST-REPLACE-WITH-YOUR-PUBLIC-KEY', // TODO: replace
+        tx_ref: tx,
+        amount: amount,
+        currency: 'UGX',
+        country: 'UG',
+        payment_options: 'card,banktransfer,ussd,mobilemoneyuganda',
+        customer: { email, name: 'Online Donor' },
+        meta: { category },
+        customizations: { title: 'True Gospel Giving', description: category, logo: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?q=80&w=256&auto=format&fit=crop' },
+        callback: function (data) {
+          alert('Thank you! Payment status: '+data.status)
+          document.getElementById('giveModal').classList.add('hidden')
+        },
+        onclose: function(){}
+      })
+    }
+
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear()
+  </script>
+</body>
+</html>
